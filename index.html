@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Joe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Joe</h1>
+      <p class="sub" id="meta">YouTube playlist</p>
+    </div>
+    <button class="icon-btn" id="btn-settings" type="button">⚙</button>
+  </header>
+
+  <div class="player-wrap" id="player-wrap">
+    <div id="player"></div>
+    <p class="player-empty" id="player-empty">Select a video to play</p>
+  </div>
+
+  <div class="output-bar">
+    <label for="output">Output</label>
+    <select id="output">
+      <option value="page">This page</option>
+      <option value="app">YouTube app</option>
+      <option value="web">YouTube website</option>
+    </select>
+  </div>
+
+  <main class="main">
+    <div id="list" class="list">
+      <div class="state">Open settings and add the Joe playlist URL + API key</div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button class="icon-btn" id="btn-close" type="button">✕</button>
+      </div>
+      <label>Playlist URL or ID
+        <input type="text" id="playlist" placeholder="https://www.youtube.com/playlist?list=..." />
+      </label>
+      <label>YouTube Data API key
+        <input type="password" id="api-key" placeholder="AIza..." autocomplete="off" />
+      </label>
+      <p class="help">Google Cloud Console → enable YouTube Data API v3 → Credentials → API key. Restrict it to youtube.googleapis.com if you can.</p>
+      <button class="btn" id="btn-save" type="button">Save &amp; load Joe</button>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
